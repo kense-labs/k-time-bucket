@@ -1,6 +1,6 @@
 package {
     name = "time_bucket"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0059 K 时间窗口对齐 (基础库 / 时间与日历)"
