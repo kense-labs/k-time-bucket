@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `eba29a4be6560802666e7d73c4e09c147944d406`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `aefb34e286ca9afc85853a0a4358cb76f3e1b1e4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为时间窗口向下对齐器，使用欧几里得地板除法处理正、零与负时间戳，保证 bucket_start <= ts < bucket_start + width 且与锚点同余。
 - [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 20 个，为假的有 20 个。
 - 输入边界为时间戳 -10..10、窗口宽度 0..5 与锚点 0..1，核对宽度校验、地板对齐区间包含性与负时间戳一致性。
-- 契约文件 SHA-256 为 `6c37daff4deaa2338d481f56c1b090005ef4c71268fd6af179adf10527b11a56`。
+- 契约文件 SHA-256 为 `209bb5ee3c62ec9269ff639f06930c513fea7792e6cd484e8f34ab8f4402dcbb`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `start = core::floor_align(ts, width, origin);` 改为 `start = origin + ((ts - origin) / width) * width;` 后，第 20 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `start = time_bucket_core::floor_align(ts, width, origin);` 改为 `start = origin + ((ts - origin) / width) * width;` 后，第 20 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

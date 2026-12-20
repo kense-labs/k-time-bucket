@@ -1,6 +1,6 @@
 # k-time-bucket
 
-K0059 · 时间窗口对齐 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0059 · 时间窗口对齐 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 时间窗口向下对齐器，使用欧几里得地板除法处理正、零与负时间戳，保证 bucket_start <= ts < bucket_start + width 且与锚点同余。
 
@@ -11,7 +11,7 @@ K0059 · 时间窗口对齐 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_bucket;`：
 
 ```sh
-k add kense-labs/k-time-bucket --version "^0.1.0"
+k add kense-labs/k-time-bucket --version "^0.1.1"
 k lock
 k audit
 ```
