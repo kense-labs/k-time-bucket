@@ -1,6 +1,6 @@
 namespace time_bucket;
 import std;
-import .internal.core;
+import .internal.time_bucket_core;
 
 struct Bucket {
     start:    i64 = 0,
@@ -17,7 +17,7 @@ fn bucket_start(ts: i64, width: i64, origin: i64, start: i64&) -> i64 {
     if width <= 0 {
         return 1;
     }
-    start = core::floor_align(ts, width, origin);
+    start = time_bucket_core::floor_align(ts, width, origin);
     return 0;
 }
 

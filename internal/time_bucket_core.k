@@ -1,4 +1,4 @@
-namespace core;
+namespace time_bucket_core;
 import std;
 
 fn floor_align(ts: i64, width: i64, origin: i64) -> i64 {

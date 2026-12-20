@@ -2,7 +2,7 @@
   "scope": "时间窗口向下对齐器，使用欧几里得地板除法处理正、零与负时间戳，保证 bucket_start <= ts < bucket_start + width 且与锚点同余。",
   "domain": "时间戳 -10..10、窗口宽度 0..5 与锚点 0..1，核对宽度校验、地板对齐区间包含性与负时间戳一致性。",
   "mutant": [
-    "start = core::floor_align(ts, width, origin);",
+    "start = time_bucket_core::floor_align(ts, width, origin);",
     "start = origin + ((ts - origin) / width) * width;"
   ]
 }
